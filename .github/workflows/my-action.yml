@@ -1,11 +1,12 @@
-name: Example
+name: My First Action
+
 on:
-push:
-branches:
-- main
+  push:
+    branches: [ "main" ]
+
 jobs:
-message:
-runs-on: ubuntu-latest
-steps:
-- name: Print message
-run: echo "hello world!"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run a one-line script
+        run: echo "Hello, World!"
