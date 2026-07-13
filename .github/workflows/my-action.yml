@@ -1,0 +1,5 @@
+message:
+runs-on: ubuntu-latest
+steps:
+- name: Print message
+run: echo "hello world!"
