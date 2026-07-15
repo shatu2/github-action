@@ -13,7 +13,7 @@ jobs:
     steps:
       # Step 1: Download your repository's code to the runner
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Fetch all history so TruffleHog can scan everything
 
@@ -30,8 +30,8 @@ jobs:
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets:DOCKERHUB_SHATU }}
-          password: ${{ secrets:DOCKERHUB_TOKEN }}
+          username: ${{ secrets.DOCKERHUB_SHATU }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       # Step 3: Set up Docker Buildx (makes building images faster and better)
       - name: Set up Docker Buildx
@@ -45,4 +45,4 @@ jobs:
           file: ./Dockerfile
           push: true
           # Replaces with your actual username and tags the image as 'latest'
-          tags: ${{ secrets:DOCKERHUB_SHATU }}/my-app:latest
+          tags: ${{ secrets.DOCKERHUB_SHATU }}/my-app:latest
